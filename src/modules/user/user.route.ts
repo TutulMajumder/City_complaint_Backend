@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { auth } from "../../middlewares/checkAuth";
-import { validateRequest } from "../../middlewares/validateRequest";
-import { UserController } from "./user.controller";
-import { UserValidation } from "./user.validation";
+import { auth } from "../../middlewares/checkAuth.js";
+import { validateRequest } from "../../middlewares/validateRequest.js";
+import { UserController } from "./user.controller.js";
+import { UserValidation } from "./user.validation.js";
 
 export const UserRoutes = Router();
 

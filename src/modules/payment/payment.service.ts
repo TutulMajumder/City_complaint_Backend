@@ -1,10 +1,10 @@
 import type Stripe from "stripe";
-import config from "../../config";
-import { type Payment, Prisma } from "../../generated/prisma/client";
-import { prisma } from "../../lib/prisma";
-import { getStripe } from "../../lib/stripe";
-import AppError from "../../utils/AppError";
-import type { IRequestUser } from "../auth/auth.interface";
+import config from "../../config/index.js";
+import { type Payment, Prisma } from "../../generated/prisma/client.js";
+import { prisma } from "../../lib/prisma.js";
+import { getStripe } from "../../lib/stripe.js";
+import AppError from "../../utils/AppError.js";
+import type { IRequestUser } from "../auth/auth.interface.js";
 
 const amountMinor = 500;
 const currency = "usd";

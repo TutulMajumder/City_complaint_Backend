@@ -3,8 +3,8 @@ import {
 	idParams,
 	pagination,
 	textFilter,
-} from "../../middlewares/requestSchemas";
-import { slugify } from "../../utils/slugify";
+} from "../../middlewares/requestSchemas.js";
+import { slugify } from "../../utils/slugify.js";
 
 const fields = z
 	.object({

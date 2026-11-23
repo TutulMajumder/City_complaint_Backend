@@ -1,11 +1,11 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { SignOptions } from "jsonwebtoken";
-import config from "../../config";
-import type { Prisma, User } from "../../generated/prisma/client";
-import { prisma } from "../../lib/prisma";
-import AppError from "../../utils/AppError";
-import { jwtUtils } from "../../utils/jwt";
-import { legacyRefreshTokenPattern } from "./auth.validation";
+import config from "../../config/index.js";
+import type { Prisma, User } from "../../generated/prisma/client.js";
+import { prisma } from "../../lib/prisma.js";
+import AppError from "../../utils/AppError.js";
+import { jwtUtils } from "../../utils/jwt.js";
+import { legacyRefreshTokenPattern } from "./auth.validation.js";
 
 const hash = (token: string) =>
 	createHash("sha256").update(token).digest("hex");

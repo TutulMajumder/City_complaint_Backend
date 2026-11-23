@@ -4,6 +4,7 @@
 	"description": "Municipal complaint tracking and city service API",
 	"main": "dist/src/server.mjs",
 	"scripts": {
+		"postinstall": "node ./node_modules/prisma/build/index.js generate",
 		"format:check": "node ./node_modules/@biomejs/biome/bin/biome format .",
 		"format:fix": "node ./node_modules/@biomejs/biome/bin/biome format --write .",
 		"lint:check": "node ./node_modules/@biomejs/biome/bin/biome lint --diagnostic-level=warn .",

@@ -8,6 +8,7 @@
 	"files": {
 		"includes": [
 			"src/**",
+			"api/**",
 			"scripts/**",
 			"tests/**",
 			"prisma/seed.ts",
@@ -15,6 +16,7 @@
 			"biome.json",
 			"package.json",
 			"tsconfig.json",
+			"vercel.json",
 			"!!src/generated"
 		]
 	},

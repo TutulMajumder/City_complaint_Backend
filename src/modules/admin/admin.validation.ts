@@ -4,8 +4,8 @@ import {
 	pagination,
 	textFilter,
 	uuid,
-} from "../../middlewares/requestSchemas";
-import { emailField, nameField, newPassword } from "../auth/auth.validation";
+} from "../../middlewares/requestSchemas.js";
+import { emailField, nameField, newPassword } from "../auth/auth.validation.js";
 
 export const AdminValidation = {
 	createStaff: z.object({

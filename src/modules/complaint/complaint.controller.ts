@@ -1,7 +1,7 @@
-import { validatedOutput } from "../../middlewares/validateRequest";
-import { respond, respondList } from "../../utils/respond";
-import { ComplaintService } from "./complaint.service";
-import { ComplaintValidation } from "./complaint.validation";
+import { validatedOutput } from "../../middlewares/validateRequest.js";
+import { respond, respondList } from "../../utils/respond.js";
+import { ComplaintService } from "./complaint.service.js";
+import { ComplaintValidation } from "./complaint.validation.js";
 
 export const ComplaintController = {
 	createComplaint: respond(

@@ -1,5 +1,5 @@
-import { respond } from "../../utils/respond";
-import { UserService } from "./user.service";
+import { respond } from "../../utils/respond.js";
+import { UserService } from "./user.service.js";
 
 export const UserController = {
 	getProfile: respond("Profile retrieved", (req) =>

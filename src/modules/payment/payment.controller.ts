@@ -1,7 +1,7 @@
-import { validatedOutput } from "../../middlewares/validateRequest";
-import { respond } from "../../utils/respond";
-import { PaymentService } from "./payment.service";
-import { PaymentValidation } from "./payment.validation";
+import { validatedOutput } from "../../middlewares/validateRequest.js";
+import { respond } from "../../utils/respond.js";
+import { PaymentService } from "./payment.service.js";
+import { PaymentValidation } from "./payment.validation.js";
 
 export const PaymentController = {
 	webhook: respond("Stripe event received", (req) =>

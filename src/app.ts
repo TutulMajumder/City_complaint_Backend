@@ -2,21 +2,21 @@ import cors from "cors";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
-import config from "./config";
-import { prisma } from "./lib/prisma";
-import { globalErrorHandler } from "./middlewares/globalErrorHandler";
-import { notFound } from "./middlewares/notFound";
-import { AdminRoutes } from "./modules/admin/admin.route";
-import { AssignmentRoutes } from "./modules/assignment/assignment.route";
-import { AuthRoutes } from "./modules/auth/auth.route";
-import { ComplaintRoutes } from "./modules/complaint/complaint.route";
-import { DepartmentRoutes } from "./modules/department/department.route";
+import config from "./config/index.js";
+import { prisma } from "./lib/prisma.js";
+import { globalErrorHandler } from "./middlewares/globalErrorHandler.js";
+import { notFound } from "./middlewares/notFound.js";
+import { AdminRoutes } from "./modules/admin/admin.route.js";
+import { AssignmentRoutes } from "./modules/assignment/assignment.route.js";
+import { AuthRoutes } from "./modules/auth/auth.route.js";
+import { ComplaintRoutes } from "./modules/complaint/complaint.route.js";
+import { DepartmentRoutes } from "./modules/department/department.route.js";
 import {
 	PaymentRoutes,
 	StripeWebhookRoutes,
-} from "./modules/payment/payment.route";
-import { UserRoutes } from "./modules/user/user.route";
-import { respond } from "./utils/respond";
+} from "./modules/payment/payment.route.js";
+import { UserRoutes } from "./modules/user/user.route.js";
+import { respond } from "./utils/respond.js";
 
 const app = express();
 app.disable("x-powered-by");

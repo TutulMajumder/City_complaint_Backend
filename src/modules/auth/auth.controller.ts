@@ -1,8 +1,8 @@
-import { validatedOutput } from "../../middlewares/validateRequest";
-import { respond } from "../../utils/respond";
-import { AuthService } from "./auth.service";
-import { AuthValidation } from "./auth.validation";
-import { SessionService } from "./session.service";
+import { validatedOutput } from "../../middlewares/validateRequest.js";
+import { respond } from "../../utils/respond.js";
+import { AuthService } from "./auth.service.js";
+import { AuthValidation } from "./auth.validation.js";
+import { SessionService } from "./session.service.js";
 
 export const AuthController = {
 	registerCitizen: respond(

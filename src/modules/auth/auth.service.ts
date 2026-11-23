@@ -1,15 +1,15 @@
 import bcrypt from "bcryptjs";
-import config from "../../config";
-import { verifyGoogleIdentity } from "../../lib/googleAuth";
-import { prisma } from "../../lib/prisma";
-import AppError from "../../utils/AppError";
+import config from "../../config/index.js";
+import { verifyGoogleIdentity } from "../../lib/googleAuth.js";
+import { prisma } from "../../lib/prisma.js";
+import AppError from "../../utils/AppError.js";
 import type {
 	IChangePasswordPayload,
 	ILoginPayload,
 	IRegisterCitizenPayload,
 	IRequestUser,
-} from "./auth.interface";
-import { SessionService } from "./session.service";
+} from "./auth.interface.js";
+import { SessionService } from "./session.service.js";
 
 const dummyHash = bcrypt.hashSync("invalid-login-placeholder", 10);
 

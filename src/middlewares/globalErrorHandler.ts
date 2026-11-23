@@ -1,7 +1,7 @@
 import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
-import { Prisma } from "../generated/prisma/client";
-import AppError from "../utils/AppError";
+import { Prisma } from "../generated/prisma/client.js";
+import AppError from "../utils/AppError.js";
 
 export const globalErrorHandler: ErrorRequestHandler = (
 	error,

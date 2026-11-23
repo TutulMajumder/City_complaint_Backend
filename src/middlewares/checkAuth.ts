@@ -1,10 +1,10 @@
-import config from "../config";
-import type { Role } from "../generated/prisma/enums";
-import { prisma } from "../lib/prisma";
-import type { IRequestUser } from "../modules/auth/auth.interface";
-import AppError from "../utils/AppError";
-import { catchAsync } from "../utils/catchAsync";
-import { jwtUtils } from "../utils/jwt";
+import config from "../config/index.js";
+import type { Role } from "../generated/prisma/enums.js";
+import { prisma } from "../lib/prisma.js";
+import type { IRequestUser } from "../modules/auth/auth.interface.js";
+import AppError from "../utils/AppError.js";
+import { catchAsync } from "../utils/catchAsync.js";
+import { jwtUtils } from "../utils/jwt.js";
 
 declare global {
 	namespace Express {

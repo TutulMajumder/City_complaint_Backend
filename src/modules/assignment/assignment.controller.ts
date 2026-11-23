@@ -1,7 +1,7 @@
-import { validatedOutput } from "../../middlewares/validateRequest";
-import { respond, respondList } from "../../utils/respond";
-import { AssignmentService } from "./assignment.service";
-import { AssignmentValidation } from "./assignment.validation";
+import { validatedOutput } from "../../middlewares/validateRequest.js";
+import { respond, respondList } from "../../utils/respond.js";
+import { AssignmentService } from "./assignment.service.js";
+import { AssignmentValidation } from "./assignment.validation.js";
 
 export const AssignmentController = {
 	createAssignment: respond(

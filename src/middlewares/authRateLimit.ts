@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import { type Options, rateLimit } from "express-rate-limit";
 import { RedisStore } from "rate-limit-redis";
-import { redisClient, redisCommands, redisPrefix } from "../lib/redis";
+import { redisClient, redisCommands, redisPrefix } from "../lib/redis.js";
 
 const options = {
 	windowMs: 15 * 60 * 1000,

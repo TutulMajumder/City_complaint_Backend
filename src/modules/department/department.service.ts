@@ -1,14 +1,14 @@
 import httpStatus from "http-status";
-import type { Prisma } from "../../generated/prisma/client";
-import { prisma } from "../../lib/prisma";
-import AppError from "../../utils/AppError";
-import { calculatePagination } from "../../utils/paginationHelper";
-import { slugify } from "../../utils/slugify";
+import type { Prisma } from "../../generated/prisma/client.js";
+import { prisma } from "../../lib/prisma.js";
+import AppError from "../../utils/AppError.js";
+import { calculatePagination } from "../../utils/paginationHelper.js";
+import { slugify } from "../../utils/slugify.js";
 import type {
 	ICreateDepartmentPayload,
 	IDepartmentFilterOptions,
 	IUpdateDepartmentPayload,
-} from "./department.interface";
+} from "./department.interface.js";
 
 const createDepartment = async (
 	payload: ICreateDepartmentPayload,

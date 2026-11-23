@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { authRateLimit } from "../../middlewares/authRateLimit";
-import { auth } from "../../middlewares/checkAuth";
-import { validateRequest } from "../../middlewares/validateRequest";
-import { AuthController } from "./auth.controller";
-import { AuthValidation } from "./auth.validation";
+import { authRateLimit } from "../../middlewares/authRateLimit.js";
+import { auth } from "../../middlewares/checkAuth.js";
+import { validateRequest } from "../../middlewares/validateRequest.js";
+import { AuthController } from "./auth.controller.js";
+import { AuthValidation } from "./auth.validation.js";
 
 const router = Router();
 

@@ -2,14 +2,14 @@ import { z } from "zod";
 import {
 	ComplaintPriority,
 	ComplaintStatus,
-} from "../../generated/prisma/enums";
+} from "../../generated/prisma/enums.js";
 import {
 	idParams,
 	pagination,
 	sortFields,
 	textFilter,
 	uuid,
-} from "../../middlewares/requestSchemas";
+} from "../../middlewares/requestSchemas.js";
 
 const fields = z
 	.object({

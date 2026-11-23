@@ -1,12 +1,12 @@
-import { Prisma } from "../../generated/prisma/client";
+import { Prisma } from "../../generated/prisma/client.js";
 import type {
 	AssignmentStatus,
 	ComplaintStatus,
-} from "../../generated/prisma/enums";
-import { prisma } from "../../lib/prisma";
-import AppError from "../../utils/AppError";
-import { calculatePagination } from "../../utils/paginationHelper";
-import type { ICreateAssignmentPayload } from "./assignment.interface";
+} from "../../generated/prisma/enums.js";
+import { prisma } from "../../lib/prisma.js";
+import AppError from "../../utils/AppError.js";
+import { calculatePagination } from "../../utils/paginationHelper.js";
+import type { ICreateAssignmentPayload } from "./assignment.interface.js";
 
 const serializable = {
 	isolationLevel: Prisma.TransactionIsolationLevel.Serializable,

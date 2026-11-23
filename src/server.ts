@@ -1,7 +1,7 @@
-import app from "./app";
-import config from "./config";
-import { prisma } from "./lib/prisma";
-import { connectRedis, disconnectRedis } from "./lib/redis";
+import app from "./app.js";
+import config from "./config/index.js";
+import { prisma } from "./lib/prisma.js";
+import { connectRedis, disconnectRedis } from "./lib/redis.js";
 
 class StartupConfigError extends Error {}
 

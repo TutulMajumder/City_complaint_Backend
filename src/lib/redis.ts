@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createClient } from "redis";
-import config from "../config";
+import config from "../config/index.js";
 
 const database = config.database_url ? new URL(config.database_url) : null;
 const namespace = createHash("sha256")

@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { auth } from "../../middlewares/checkAuth";
-import { idParams } from "../../middlewares/requestSchemas";
-import { validateRequest } from "../../middlewares/validateRequest";
-import { AssignmentController } from "./assignment.controller";
-import { AssignmentValidation } from "./assignment.validation";
+import { auth } from "../../middlewares/checkAuth.js";
+import { idParams } from "../../middlewares/requestSchemas.js";
+import { validateRequest } from "../../middlewares/validateRequest.js";
+import { AssignmentController } from "./assignment.controller.js";
+import { AssignmentValidation } from "./assignment.validation.js";
 
 const router = Router();
 

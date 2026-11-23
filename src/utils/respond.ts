@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { catchAsync } from "./catchAsync";
-import { sendResponse, type TMeta } from "./sendResponse";
+import { catchAsync } from "./catchAsync.js";
+import { sendResponse, type TMeta } from "./sendResponse.js";
 
 export function respond<T>(
 	message: string,

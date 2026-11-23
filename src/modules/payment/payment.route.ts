@@ -1,9 +1,9 @@
 import { Router, raw } from "express";
-import { auth } from "../../middlewares/checkAuth";
-import { idParams } from "../../middlewares/requestSchemas";
-import { validateRequest } from "../../middlewares/validateRequest";
-import { PaymentController } from "./payment.controller";
-import { PaymentValidation } from "./payment.validation";
+import { auth } from "../../middlewares/checkAuth.js";
+import { idParams } from "../../middlewares/requestSchemas.js";
+import { validateRequest } from "../../middlewares/validateRequest.js";
+import { PaymentController } from "./payment.controller.js";
+import { PaymentValidation } from "./payment.validation.js";
 
 export const StripeWebhookRoutes = Router();
 StripeWebhookRoutes.post(

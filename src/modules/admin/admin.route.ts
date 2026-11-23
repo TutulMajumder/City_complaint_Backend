@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { auth } from "../../middlewares/checkAuth";
-import { validateRequest } from "../../middlewares/validateRequest";
-import { AdminController } from "./admin.controller";
-import { AdminValidation } from "./admin.validation";
+import { auth } from "../../middlewares/checkAuth.js";
+import { validateRequest } from "../../middlewares/validateRequest.js";
+import { AdminController } from "./admin.controller.js";
+import { AdminValidation } from "./admin.validation.js";
 
 export const AdminRoutes = Router();
 

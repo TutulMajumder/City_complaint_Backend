@@ -1,18 +1,18 @@
 import httpStatus from "http-status";
-import { Prisma } from "../../generated/prisma/client";
+import { Prisma } from "../../generated/prisma/client.js";
 import {
 	ComplaintPriority,
 	ComplaintStatus,
-} from "../../generated/prisma/enums";
-import { prisma } from "../../lib/prisma";
-import AppError from "../../utils/AppError";
-import { calculatePagination } from "../../utils/paginationHelper";
-import type { IRequestUser } from "../auth/auth.interface";
+} from "../../generated/prisma/enums.js";
+import { prisma } from "../../lib/prisma.js";
+import AppError from "../../utils/AppError.js";
+import { calculatePagination } from "../../utils/paginationHelper.js";
+import type { IRequestUser } from "../auth/auth.interface.js";
 import type {
 	IComplaintFilterOptions,
 	ICreateComplaintPayload,
 	IUpdateComplaintPayload,
-} from "./complaint.interface";
+} from "./complaint.interface.js";
 
 const citizenSummary = {
 	select: { id: true, user: { select: { id: true, name: true } } },

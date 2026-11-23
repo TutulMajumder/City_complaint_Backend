@@ -1,7 +1,7 @@
-import { validatedOutput } from "../../middlewares/validateRequest";
-import { respond } from "../../utils/respond";
-import { AdminService } from "./admin.service";
-import { AdminValidation } from "./admin.validation";
+import { validatedOutput } from "../../middlewares/validateRequest.js";
+import { respond } from "../../utils/respond.js";
+import { AdminService } from "./admin.service.js";
+import { AdminValidation } from "./admin.validation.js";
 
 export const AdminController = {
 	createStaff: respond(

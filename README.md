@@ -92,6 +92,7 @@ Set `STRIPE_WEBHOOK_SECRET` to the signing secret printed by the listener and re
 
 ```text
 City Complaint & Service Platform_Backend/
+├── api/               Vercel Express entry point
 ├── prisma/
 │   ├── migrations/    PostgreSQL migrations
 │   ├── schema/        Prisma models
@@ -108,14 +109,15 @@ City Complaint & Service Platform_Backend/
 ├── .env.example
 ├── biome.json
 ├── City Complaint API.postman_collection.json
-└── package.json
+├── package.json
+└── vercel.json
 ```
 
 ## Checks and deployment
 
 Run `npm run check` for Biome formatting, linting, and import order. To run `npm test`, export `DATABASE_URL` and `DEMO_ADMIN_PASSWORD` for a **disposable** PostgreSQL database, apply migrations, seed it, and build the backend first.
 
-For a hosted instance, set `APP_URL` to the public API origin, register the Stripe webhook at `/api/v1/payments/webhook`, and set the signing secret issued for that endpoint. In Postman, update `baseUrl` to the public origin followed by `/api/v1`.
+On Vercel, set the project root to this backend directory. The repository's `vercel.json` routes requests to `api/index.ts`, and the install hook generates the Prisma client. Set `APP_URL` to the public API origin, register the Stripe webhook at `/api/v1/payments/webhook`, and set the signing secret issued for that endpoint. In Postman, update `baseUrl` to the public origin followed by `/api/v1`.
 
 For the assignment submission, include the repository URL, live API URL, collection link, 5–10 minute walkthrough, and dedicated demo admin credentials.
 

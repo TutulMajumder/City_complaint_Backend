@@ -1,11 +1,11 @@
 import bcrypt from "bcryptjs";
-import config from "../../config";
-import { Prisma } from "../../generated/prisma/client";
-import type { Role, UserStatus } from "../../generated/prisma/enums";
-import { prisma } from "../../lib/prisma";
-import { cachedDashboard } from "../../lib/redis";
-import AppError from "../../utils/AppError";
-import { calculatePagination } from "../../utils/paginationHelper";
+import config from "../../config/index.js";
+import { Prisma } from "../../generated/prisma/client.js";
+import type { Role, UserStatus } from "../../generated/prisma/enums.js";
+import { prisma } from "../../lib/prisma.js";
+import { cachedDashboard } from "../../lib/redis.js";
+import AppError from "../../utils/AppError.js";
+import { calculatePagination } from "../../utils/paginationHelper.js";
 
 type Page = { page?: string; limit?: string; sortOrder?: "asc" | "desc" };
 const userFields = {

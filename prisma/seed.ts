@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
-import config from "../src/config";
-import { prisma } from "../src/lib/prisma";
-import { newPassword } from "../src/modules/auth/auth.validation";
+import config from "../src/config/index.js";
+import { prisma } from "../src/lib/prisma.js";
+import { newPassword } from "../src/modules/auth/auth.validation.js";
 
 async function seed() {
 	const adminPassword = newPassword.parse(process.env.DEMO_ADMIN_PASSWORD);

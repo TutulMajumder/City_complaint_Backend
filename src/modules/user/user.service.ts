@@ -1,5 +1,5 @@
-import { prisma } from "../../lib/prisma";
-import { AuthService } from "../auth/auth.service";
+import { prisma } from "../../lib/prisma.js";
+import { AuthService } from "../auth/auth.service.js";
 
 function updateProfile(userId: string, name: string) {
 	return prisma.user.update({

@@ -1,7 +1,7 @@
-import { validatedOutput } from "../../middlewares/validateRequest";
-import { respond, respondList } from "../../utils/respond";
-import { DepartmentService } from "./department.service";
-import { DepartmentValidation } from "./department.validation";
+import { validatedOutput } from "../../middlewares/validateRequest.js";
+import { respond, respondList } from "../../utils/respond.js";
+import { DepartmentService } from "./department.service.js";
+import { DepartmentValidation } from "./department.validation.js";
 
 export const DepartmentController = {
 	createDepartment: respond(
