@@ -8,6 +8,7 @@
 	"files": {
 		"includes": [
 			"src/**",
+			"scripts/**",
 			"tests/**",
 			"prisma/seed.ts",
 			"prisma.config.ts",
