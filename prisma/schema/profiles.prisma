@@ -1,0 +1,62 @@
+model CitizenProfile {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone         String?
+  address       String?
+  city          String?
+  ward          String?
+  nidNumber     String?
+  dateOfBirth   DateTime?
+  gender        Gender?
+  isDeleted     Boolean  @default(false)
+  deletedAt     DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  complaints    Complaint[]
+  payments      Payment[]
+  feedbacks     Feedback[]
+
+  @@index([userId])
+  @@index([city])
+  @@index([ward])
+  @@map("citizen_profiles")
+}
+
+model StaffProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  employeeId      String   @unique
+  phone           String?
+  departmentId    String
+  department      Department @relation(fields: [departmentId], references: [id])
+  designation     String?
+  isDeleted       Boolean  @default(false)
+  deletedAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  assignments     Assignment[]
+
+  @@index([userId])
+  @@index([departmentId])
+  @@index([employeeId])
+  @@map("staff_profiles")
+}
+
+model AdminProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone           String?
+  designation     String?
+  isDeleted       Boolean  @default(false)
+  deletedAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+  @@map("admin_profiles")
+}

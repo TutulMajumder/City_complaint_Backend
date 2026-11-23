@@ -1,0 +1,31 @@
+import { validatedOutput } from "../../middlewares/validateRequest";
+import { respond } from "../../utils/respond";
+import { PaymentService } from "./payment.service";
+import { PaymentValidation } from "./payment.validation";
+
+export const PaymentController = {
+	webhook: respond("Stripe event received", (req) =>
+		PaymentService.webhook(req.body, req.get("stripe-signature")),
+	),
+	checkoutReturn: respond("Checkout returned", (_req, res) => {
+		const {
+			query: { result },
+		} = validatedOutput(res, PaymentValidation.checkoutReturn);
+		return { result, instruction: "Check or verify the payment using its ID." };
+	}),
+	initiate: respond("Stripe Checkout session ready", (req) =>
+		PaymentService.initiate(req.body.complaintId, req.user!.userId),
+	),
+	status: respond("Payment retrieved", (req) =>
+		PaymentService.status(String(req.params.id), req.user!),
+	),
+	verify: respond("Payment checked with Stripe", (req) =>
+		PaymentService.verify(String(req.params.id), req.user!),
+	),
+	cancel: respond("Checkout status updated", (req) =>
+		PaymentService.cancel(String(req.params.id), req.user!),
+	),
+	report: respond("Resolution report retrieved", (req) =>
+		PaymentService.report(String(req.params.id), req.user!),
+	),
+};

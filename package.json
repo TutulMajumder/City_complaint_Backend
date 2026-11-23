@@ -1,0 +1,62 @@
+{
+	"name": "city-complaint-service-platform",
+	"version": "1.0.0",
+	"description": "Municipal complaint tracking and city service API",
+	"main": "dist/src/server.mjs",
+	"scripts": {
+		"format:check": "node ./node_modules/@biomejs/biome/bin/biome format .",
+		"format:fix": "node ./node_modules/@biomejs/biome/bin/biome format --write .",
+		"lint:check": "node ./node_modules/@biomejs/biome/bin/biome lint --diagnostic-level=warn .",
+		"lint:fix": "node ./node_modules/@biomejs/biome/bin/biome lint --write --diagnostic-level=warn .",
+		"check": "node ./node_modules/@biomejs/biome/bin/biome check --diagnostic-level=warn .",
+		"stripe:webhook": "stripe listen --events checkout.session.completed,checkout.session.expired --forward-to localhost:5000/api/v1/payments/webhook",
+		"dev": "node ./node_modules/tsx/dist/cli.mjs watch src/server.ts",
+		"build": "node ./node_modules/prisma/build/index.js generate && node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/esbuild/bin/esbuild src/server.ts prisma/seed.ts --bundle --platform=node --format=esm --packages=external --outbase=. --out-extension:.js=.mjs --outdir=dist",
+		"start": "node dist/src/server.mjs",
+		"test": "node --test tests/*.test.mjs",
+		"seed": "node dist/prisma/seed.mjs",
+		"db:migrate": "node ./node_modules/prisma/build/index.js migrate deploy"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"dependencies": {
+		"@prisma/adapter-pg": "^7.8.0",
+		"@prisma/client": "^7.8.0",
+		"bcryptjs": "^3.0.3",
+		"cors": "^2.8.6",
+		"dotenv": "^17.4.2",
+		"express": "^5.2.1",
+		"express-rate-limit": "^8.0.0",
+		"google-auth-library": "^10.0.0",
+		"helmet": "^8.0.0",
+		"http-status": "^2.1.0",
+		"jsonwebtoken": "^9.0.3",
+		"pg": "^8.16.0",
+		"rate-limit-redis": "^6.0.2",
+		"redis": "^6.2.0",
+		"stripe": "^20.0.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.7",
+		"@types/cors": "^2.8.19",
+		"@types/express": "^5.0.6",
+		"@types/jsonwebtoken": "^9.0.10",
+		"@types/node": "^24.0.0",
+		"@types/pg": "^8.15.0",
+		"esbuild": "^0.25.0",
+		"prisma": "^7.8.0",
+		"tsx": "^4.20.0",
+		"typescript": "^5.9.3"
+	},
+	"engines": {
+		"node": ">=22.12.0"
+	},
+	"overrides": {
+		"@prisma/config": {
+			"effect": "^3.22.5"
+		}
+	}
+}

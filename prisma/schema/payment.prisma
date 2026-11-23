@@ -1,0 +1,23 @@
+model Payment {
+  id             String        @id @default(uuid())
+  complaintId    String        @unique
+  complaint      Complaint     @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  citizenId      String
+  citizen        CitizenProfile @relation(fields: [citizenId], references: [id])
+  amount         Float
+  currency       String        @default("BDT")
+  method         String        @default("STRIPE")
+  transactionId  String?       @unique
+  sessionId      String?       @unique
+  status         PaymentStatus @default(PENDING)
+  paidAt         DateTime?
+  metadata       Json?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([citizenId])
+  @@index([complaintId])
+  @@index([transactionId])
+  @@index([status])
+  @@map("payments")
+}

@@ -1,0 +1,44 @@
+import { Router } from "express";
+import { authRateLimit } from "../../middlewares/authRateLimit";
+import { auth } from "../../middlewares/checkAuth";
+import { validateRequest } from "../../middlewares/validateRequest";
+import { AuthController } from "./auth.controller";
+import { AuthValidation } from "./auth.validation";
+
+const router = Router();
+
+router.post(
+	"/register",
+	authRateLimit,
+	validateRequest(AuthValidation.registerCitizen),
+	AuthController.registerCitizen,
+);
+router.post(
+	"/login",
+	authRateLimit,
+	validateRequest(AuthValidation.login),
+	AuthController.loginUser,
+);
+router.post(
+	"/google",
+	authRateLimit,
+	validateRequest(AuthValidation.googleLogin),
+	AuthController.googleLogin,
+);
+router.get("/me", auth(), AuthController.getMe);
+router.post(
+	"/change-password",
+	auth(),
+	authRateLimit,
+	validateRequest(AuthValidation.changePassword),
+	AuthController.changePassword,
+);
+router.post(
+	"/refresh-token",
+	authRateLimit,
+	validateRequest(AuthValidation.refresh),
+	AuthController.refreshToken,
+);
+router.post("/logout", auth(), AuthController.logout);
+
+export const AuthRoutes = router;

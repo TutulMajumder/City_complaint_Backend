@@ -1,0 +1,86 @@
+model Complaint {
+  id            String            @id @default(uuid())
+  trackingId    String            @unique @default(uuid())
+  citizenId     String
+  citizen       CitizenProfile    @relation(fields: [citizenId], references: [id])
+  departmentId  String
+  department    Department        @relation(fields: [departmentId], references: [id])
+  title         String
+  description   String
+  category      String
+  location      String
+  ward          String?
+  imageUrls     String[]          @default([])
+  status        ComplaintStatus   @default(PENDING)
+  priority      ComplaintPriority @default(MEDIUM)
+  isDeleted     Boolean           @default(false)
+  deletedAt     DateTime?
+  resolvedAt    DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  assignments    Assignment[]
+  statusUpdates  StatusUpdate[]
+  feedbacks      Feedback[]
+  payment        Payment?
+
+  @@index([citizenId])
+  @@index([departmentId])
+  @@index([status])
+  @@index([priority])
+  @@index([trackingId])
+  @@index([category])
+  @@index([createdAt])
+  @@index([departmentId, status, createdAt], map: "complaints_department_status_created_idx")
+  @@map("complaints")
+}
+
+model StatusUpdate {
+  id           String          @id @default(uuid())
+  complaintId  String
+  complaint    Complaint       @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  fromStatus   ComplaintStatus
+  toStatus     ComplaintStatus
+  note         String?
+  updatedBy    String
+  createdAt    DateTime        @default(now())
+
+  @@index([complaintId])
+  @@map("status_updates")
+}
+
+model Assignment {
+  id           String           @id @default(uuid())
+  complaintId  String
+  complaint    Complaint        @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  staffId      String
+  staff        StaffProfile     @relation(fields: [staffId], references: [id])
+  status       AssignmentStatus @default(ASSIGNED)
+  note         String?
+  assignedBy   String
+  completedAt  DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([complaintId])
+  @@index([staffId])
+  @@index([status])
+  @@map("assignments")
+}
+
+model Feedback {
+  id           String         @id @default(uuid())
+  complaintId  String         @unique
+  complaint    Complaint      @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  citizenId    String
+  citizen      CitizenProfile @relation(fields: [citizenId], references: [id])
+  rating       Int
+  comment      String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([complaintId])
+  @@index([citizenId])
+  @@map("feedbacks")
+}
+

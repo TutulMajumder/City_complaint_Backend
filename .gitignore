@@ -1,0 +1,26 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated output
+/node_modules/
+/dist/
+/src/generated/
+/coverage/
+*.tsbuildinfo
+
+# Local caches, logs, and disposable test database
+/.npm-cache/
+/.prisma-cache/
+/.local-postgres/
+*.log
+
+# Editor and OS files
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+
+# Local deployment metadata
+/.vercel/
