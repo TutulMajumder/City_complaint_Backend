@@ -54,6 +54,8 @@ function refreshTokenScope(token: string) {
 }
 
 async function refresh(token: string) {
+	if (token.length > 2048)
+		throw new AppError(401, "Invalid or expired refresh token");
 	const scope = refreshTokenScope(token);
 	return prisma.$transaction(async (tx) => {
 		const session = await tx.session.findUnique({

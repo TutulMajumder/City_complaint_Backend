@@ -111,27 +111,12 @@
       "type": "string"
     },
     {
-      "key": "citizenRefresh",
-      "value": "",
-      "type": "string"
-    },
-    {
       "key": "staffToken",
       "value": "",
       "type": "string"
     },
     {
-      "key": "staffRefresh",
-      "value": "",
-      "type": "string"
-    },
-    {
       "key": "adminToken",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "adminRefresh",
       "value": "",
       "type": "string"
     }
@@ -190,7 +175,7 @@
                 "exec": [
                   "if (pm.response.code >= 200 && pm.response.code < 300) {",
                   "    const data = pm.response.json().data;",
-                  "    pm.collectionVariables.set(\"citizenToken\", data.accessToken); pm.collectionVariables.set(\"citizenRefresh\", data.refreshToken);",
+                  "    pm.collectionVariables.set(\"citizenToken\", data.accessToken);",
                   "}"
                 ]
               }
@@ -230,7 +215,7 @@
                 "exec": [
                   "if (pm.response.code >= 200 && pm.response.code < 300) {",
                   "    const data = pm.response.json().data;",
-                  "    pm.collectionVariables.set(\"adminToken\", data.accessToken); pm.collectionVariables.set(\"adminRefresh\", data.refreshToken);",
+                  "    pm.collectionVariables.set(\"adminToken\", data.accessToken);",
                   "}"
                 ]
               }
@@ -270,7 +255,7 @@
                 "exec": [
                   "if (pm.response.code >= 200 && pm.response.code < 300) {",
                   "    const data = pm.response.json().data;",
-                  "    pm.collectionVariables.set(\"staffToken\", data.accessToken); pm.collectionVariables.set(\"staffRefresh\", data.refreshToken);",
+                  "    pm.collectionVariables.set(\"staffToken\", data.accessToken);",
                   "}"
                 ]
               }
@@ -310,7 +295,7 @@
                 "exec": [
                   "if (pm.response.code >= 200 && pm.response.code < 300) {",
                   "    const data = pm.response.json().data;",
-                  "    pm.collectionVariables.set(\"citizenToken\", data.accessToken); pm.collectionVariables.set(\"citizenRefresh\", data.refreshToken);",
+                  "    pm.collectionVariables.set(\"citizenToken\", data.accessToken);",
                   "}"
                 ]
               }
@@ -350,7 +335,7 @@
                 "exec": [
                   "if (pm.response.code >= 200 && pm.response.code < 300) {",
                   "    const data = pm.response.json().data;",
-                  "    pm.collectionVariables.set(\"citizenToken\", data.accessToken); pm.collectionVariables.set(\"citizenRefresh\", data.refreshToken);",
+                  "    pm.collectionVariables.set(\"citizenToken\", data.accessToken);",
                   "}"
                 ]
               }
@@ -416,23 +401,9 @@
             "auth": {
               "type": "noauth"
             },
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [],
             "url": "{{baseUrl}}/auth/refresh-token",
-            "description": "Rotate citizen tokens",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"refreshToken\": \"{{citizenRefresh}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
+            "description": "Log in as the citizen immediately before sending this request. Postman sends the latest city_refresh cookie for this API origin. The response rotates the cookie and returns a new Bearer access token."
           },
           "event": [
             {
@@ -442,7 +413,7 @@
                 "exec": [
                   "if (pm.response.code >= 200 && pm.response.code < 300) {",
                   "    const data = pm.response.json().data;",
-                  "    pm.collectionVariables.set(\"citizenToken\", data.accessToken); pm.collectionVariables.set(\"citizenRefresh\", data.refreshToken);",
+                  "    pm.collectionVariables.set(\"citizenToken\", data.accessToken);",
                   "}"
                 ]
               }

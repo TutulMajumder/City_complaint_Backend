@@ -23,6 +23,7 @@ export const auth = (...roles: Role[]) =>
 		if (
 			!claims ||
 			typeof claims === "string" ||
+			claims.purpose === "refresh" ||
 			typeof claims.sid !== "string" ||
 			typeof claims.userId !== "string"
 		) {

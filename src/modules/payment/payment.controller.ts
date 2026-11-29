@@ -9,9 +9,13 @@ export const PaymentController = {
 	),
 	checkoutReturn: respond("Checkout returned", (_req, res) => {
 		const {
-			query: { result },
+			query: { result, paymentId },
 		} = validatedOutput(res, PaymentValidation.checkoutReturn);
-		return { result, instruction: "Check or verify the payment using its ID." };
+		return {
+			result,
+			paymentId,
+			instruction: "Check or verify the payment using its ID.",
+		};
 	}),
 	initiate: respond("Stripe Checkout session ready", (req) =>
 		PaymentService.initiate(req.body.complaintId, req.user!.userId),

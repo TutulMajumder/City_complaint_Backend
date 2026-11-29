@@ -44,6 +44,9 @@ async function initiate(complaintId: string, userId: string) {
 	if (!complaint)
 		throw new AppError(404, "Eligible resolved complaint not found");
 
+	if (!config.stripe_webhook_secret.startsWith("whsec_"))
+		throw new AppError(503, "Stripe webhook is not configured");
+
 	let payment: Payment;
 	try {
 		payment = await prisma.payment.upsert({
@@ -68,6 +71,9 @@ async function initiate(complaintId: string, userId: string) {
 			where: { complaintId },
 		});
 	}
+	if (payment.status === "SUCCESS" || payment.status === "REFUNDED") {
+		throw new AppError(409, "A payment was already recorded for this report");
+	}
 	if (payment.sessionId) {
 		const current = await stripe.checkout.sessions.retrieve(payment.sessionId);
 		payment = await synchronize(current);
@@ -78,9 +84,15 @@ async function initiate(complaintId: string, userId: string) {
 		) {
 			return { ...publicPayment(payment), checkoutUrl: current.url };
 		}
-	}
-	if (payment.status === "SUCCESS" || payment.status === "REFUNDED") {
-		throw new AppError(409, "A payment was already recorded for this report");
+		if (payment.status === "SUCCESS" || payment.status === "REFUNDED") {
+			throw new AppError(409, "A payment was already recorded for this report");
+		}
+		if (current.status !== "expired" || payment.status !== "CANCELLED") {
+			throw new AppError(
+				409,
+				"The existing Stripe Checkout is awaiting settlement",
+			);
+		}
 	}
 
 	const baseUrl = config.app_url.replace(/\/$/, "");
@@ -100,8 +112,8 @@ async function initiate(complaintId: string, userId: string) {
 			],
 			client_reference_id: payment.id,
 			metadata: { paymentId: payment.id },
-			success_url: baseUrl + "/api/v1/payments/return?result=success",
-			cancel_url: baseUrl + "/api/v1/payments/return?result=cancel",
+			success_url: `${baseUrl}/api/v1/payments/return?result=success&paymentId=${payment.id}`,
+			cancel_url: `${baseUrl}/api/v1/payments/return?result=cancel&paymentId=${payment.id}`,
 		},
 		{
 			idempotencyKey: `city-report-${payment.id}-${payment.sessionId ?? "first"}`,
@@ -210,7 +222,13 @@ async function webhook(raw: Buffer, signature: string | undefined) {
 			const payment = await prisma.payment.findUnique({
 				where: { id: session.metadata.paymentId },
 			});
-			if (payment && payment.sessionId !== session.id && !payment.sessionId) {
+			if (
+				payment &&
+				payment.sessionId !== session.id &&
+				(!payment.sessionId ||
+					(payment.status === "CANCELLED" &&
+						event.type === "checkout.session.completed"))
+			) {
 				throw new AppError(503, "Checkout registration is still pending");
 			}
 			if (payment?.sessionId === session.id) await synchronize(session);

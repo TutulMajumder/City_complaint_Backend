@@ -24,7 +24,8 @@ app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS ?? "0"));
 app.use(helmet());
 app.use(
 	cors({
-		origin: config.frontend_url.split(",").map((origin) => origin.trim()),
+		origin: config.auth_origins,
+		credentials: true,
 	}),
 );
 app.use("/api/v1/payments", StripeWebhookRoutes);

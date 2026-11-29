@@ -35,6 +35,7 @@ async function start(t, useGoogleFixture = false) {
 			env: {
 				...process.env,
 				PORT: String(port),
+				APP_URL: `http://127.0.0.1:${port}`,
 				NODE_ENV: "test",
 				JWT_ACCESS_SECRET: accessSecret,
 				JWT_REFRESH_SECRET: refreshSecret,
@@ -66,7 +67,8 @@ async function start(t, useGoogleFixture = false) {
 	});
 	const base = `http://127.0.0.1:${port}/api/v1`;
 	let ready = false;
-	for (let i = 0; i < 100 && child.exitCode === null; i++) {
+	const deadline = Date.now() + 30_000;
+	while (Date.now() < deadline && child.exitCode === null) {
 		ready = await fetch(base + "/health").then(
 			(res) => res.ok,
 			() => false,
@@ -90,7 +92,12 @@ async function start(t, useGoogleFixture = false) {
 		assert.equal(result.success, response.ok, JSON.stringify(result));
 		if (!response.ok)
 			assert.ok(Array.isArray(result.errors), JSON.stringify(result));
-		return { status: response.status, result };
+		return {
+			status: response.status,
+			result,
+			cookie: response.headers.get("set-cookie"),
+			cacheControl: response.headers.get("cache-control"),
+		};
 	}
 	async function check(status, ...args) {
 		const response = await request(...args);
@@ -158,41 +165,56 @@ test("database-backed API workflow across citizen, department staff and admin", 
 		).data.name,
 		"Updated Citizen",
 	);
-	const shortLived = (
-		await check(200, "POST", "/auth/login", undefined, {
-			email: owner.email,
-			password,
-		})
-	).data;
-	const claims = jwt.verify(shortLived.refreshToken, refreshSecret, {
+	const login = await request("POST", "/auth/login", undefined, {
+		email: owner.email,
+		password,
+	});
+	assert.equal(login.status, 200);
+	const { data: shortLived } = login.result;
+	assert.equal(shortLived.refreshToken, undefined);
+	assert.equal(login.cacheControl, "no-store");
+	assert.match(login.cookie, /; HttpOnly/);
+	assert.match(login.cookie, /; SameSite=Lax/);
+	const refreshCookie = login.cookie.split(";")[0];
+	const refreshToken = refreshCookie.split("=")[1];
+	const claims = jwt.verify(refreshToken, refreshSecret, {
 		algorithms: ["HS256"],
 	});
 	assert.equal(claims.purpose, "refresh");
 	assert.equal(claims.exp - claims.iat, 7 * 24 * 60 * 60);
 	assert.throws(
-		() => jwt.verify(shortLived.refreshToken, accessSecret),
+		() => jwt.verify(refreshToken, accessSecret),
 		/invalid signature/,
 	);
-	await check(401, "GET", "/auth/me", shortLived.refreshToken);
+	await check(401, "GET", "/auth/me", refreshToken);
+	await check(401, "POST", "/auth/refresh-token");
 	await check(401, "POST", "/auth/refresh-token", undefined, {
 		refreshToken: shortLived.accessToken,
 	});
+	await check(403, "POST", "/auth/refresh-token", undefined, undefined, {
+		Cookie: refreshCookie,
+		Origin: "https://untrusted.example",
+	});
 	const attempts = await Promise.all(
 		Array.from({ length: 2 }, () =>
-			request("POST", "/auth/refresh-token", undefined, {
-				refreshToken: shortLived.refreshToken,
+			request("POST", "/auth/refresh-token", undefined, undefined, {
+				Cookie: refreshCookie,
 			}),
 		),
 	);
 	assert.deepEqual(attempts.map(({ status }) => status).sort(), [200, 401]);
-	const rotated = attempts.find(({ status }) => status === 200).result.data;
-	assert.notEqual(rotated.refreshToken, shortLived.refreshToken);
-	await check(401, "POST", "/auth/refresh-token", undefined, {
-		refreshToken: shortLived.refreshToken,
+	const rotated = attempts.find(({ status }) => status === 200);
+	assert.equal(rotated.result.data.refreshToken, undefined);
+	assert.notEqual(rotated.cookie.split(";")[0], refreshCookie);
+	await check(401, "POST", "/auth/refresh-token", undefined, undefined, {
+		Cookie: refreshCookie,
 	});
 	await check(401, "GET", "/auth/me", shortLived.accessToken);
-	await check(200, "POST", "/auth/logout", rotated.accessToken);
-	await check(401, "GET", "/auth/me", rotated.accessToken);
+	const rotatedAccess = rotated.result.data.accessToken;
+	const logout = await request("POST", "/auth/logout", rotatedAccess);
+	assert.equal(logout.status, 200);
+	assert.match(logout.cookie, /^city_refresh=;/);
+	await check(401, "GET", "/auth/me", rotatedAccess);
 	await check(503, "POST", "/auth/google", undefined, {
 		googleToken: "test-token",
 	});
@@ -418,13 +440,20 @@ test("database-backed API workflow across citizen, department staff and admin", 
 	} finally {
 		await db.end();
 	}
-	const migrated = (
-		await check(200, "POST", "/auth/refresh-token", undefined, {
+	const legacyRefresh = await request(
+		"POST",
+		"/auth/refresh-token",
+		undefined,
+		{
 			refreshToken: legacyToken,
-		})
-	).data;
+		},
+	);
+	assert.equal(legacyRefresh.status, 200);
+	const migrated = legacyRefresh.result.data;
+	assert.equal(migrated.refreshToken, undefined);
 	assert.equal(
-		jwt.verify(migrated.refreshToken, refreshSecret).purpose,
+		jwt.verify(legacyRefresh.cookie.split(";")[0].split("=")[1], refreshSecret)
+			.purpose,
 		"refresh",
 	);
 	await check(401, "POST", "/auth/refresh-token", undefined, {
@@ -433,6 +462,12 @@ test("database-backed API workflow across citizen, department staff and admin", 
 	await check(200, "POST", "/auth/logout", migrated.accessToken);
 
 	const paymentPath = "/payments/" + paymentId;
+	const returned = await check(
+		200,
+		"GET",
+		`/payments/return?result=success&paymentId=${paymentId}`,
+	);
+	assert.equal(returned.data.paymentId, paymentId);
 	await check(404, "GET", paymentPath, other.accessToken);
 	await check(409, "GET", paymentPath + "/report", citizen);
 	assert.equal(

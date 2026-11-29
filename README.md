@@ -73,7 +73,7 @@ Import the [City Complaint API collection](./City%20Complaint%20API.postman_coll
 4. Run **Assign complaint to staff**, **Accept assignment**, **Start work**, and **Complete work and resolve complaint**. Then run **Rate resolution** as the citizen.
 5. Open the admin dashboard and audit log. To demonstrate role restrictions, send the dashboard request with the citizen's Bearer token and expect `403`.
 
-Protected requests use `Authorization: Bearer <accessToken>`. To rotate tokens, send `{ "refreshToken": "..." }` to `POST /api/v1/auth/refresh-token`. Successful responses contain `success`, `message`, and `data`. Errors contain `success`, `message`, and `errors`.
+Protected requests use `Authorization: Bearer <accessToken>`. Login, registration, and Google sign-in set an HTTP-only `city_refresh` cookie and return the access JWT in JSON. Keep the access JWT in memory and call `POST /api/v1/auth/refresh-token` with the cookie and an empty body to rotate the session. Browser clients must use `credentials: "include"` and have their exact origin in `FRONTEND_URL`. Postman uses its cookie jar. Log in as the citizen immediately before running **Rotate citizen tokens**, since the cookie tracks the most recent sign-in on that API origin. Set `APP_URL` to the HTTPS API origin in deployment so the cookie uses `Secure`. Successful responses contain `success`, `message`, and `data`. Errors contain `success`, `message`, and `errors`.
 
 ## Google sign-in and Stripe Checkout
 
@@ -86,7 +86,7 @@ $env:STRIPE_API_KEY = node --env-file=.env --print 'process.env.STRIPE_SECRET_KE
 npm run stripe:webhook
 ```
 
-Set `STRIPE_WEBHOOK_SECRET` to the signing secret printed by the listener and restart the API. As the owner of a resolved complaint, run **Create Stripe Checkout session**, open the returned `checkoutUrl`, and pay in Stripe test mode. Confirm the listener receives `checkout.session.completed`, then run **Get payment status** and **Download resolution report data**. [Stripe test cards](https://docs.stripe.com/testing#cards)
+Set `STRIPE_WEBHOOK_SECRET` to the signing secret printed by the listener and restart the API. Checkout initiation requires both Stripe settings. As the owner of a resolved complaint, run **Create Stripe Checkout session**, open the returned `checkoutUrl`, and pay in Stripe test mode. Confirm the listener receives `checkout.session.completed`, then run **Get payment status** and check for `SUCCESS` before running **Download resolution report data**. The return page displays the payment ID. Use **Verify directly with Stripe** to retrieve the current Stripe session if webhook delivery is delayed. [Stripe test cards](https://docs.stripe.com/testing#cards)
 
 ## Folder structure
 

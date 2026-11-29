@@ -57,8 +57,10 @@ export const AuthValidation = {
 							signedTokenPattern.test(token) ||
 							legacyRefreshTokenPattern.test(token),
 						"Invalid refresh token format",
-					),
+					)
+					.optional(),
 			})
-			.strict(),
+			.strict()
+			.optional(),
 	}),
 };
